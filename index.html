@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URBANRA — ქალისა და კაცის ტანსაცმლის მაღაზია</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Toast შეტყობინება -->
+  <div id="toast" class="toast" aria-live="polite">
+    <span id="toast-text">ნივთი დაემატა კალათაში</span>
+  </div>
+
+  <!-- გარე მუქი მწვანე ჩარჩო -->
+  <div class="outer-frame">
+    <div class="site-shell">
+      <!-- ნავიგაცია -->
+      <header class="navbar">
+        <nav class="nav-links" aria-label="მთავარი ნავიგაცია">
+          <a href="#hero" class="nav-link active" data-nav="all">მთავარი</a>
+          <a href="#catalog" class="nav-link" data-nav="all">მაღაზია</a>
+          <a href="#catalog" class="nav-link" data-nav="women">ქალი</a>
+          <a href="#catalog" class="nav-link" data-nav="men">კაცი</a>
+        </nav>
+
+        <a href="#hero" class="brand-logo" data-nav="all">URBANRA</a>
+
+        <div class="nav-actions">
+          <button type="button" id="open-cart-btn" class="icon-btn" aria-label="კალათის გახსნა">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span id="cart-badge" class="cart-badge">0</span>
+          </button>
+
+          <button type="button" id="scroll-catalog-btn" class="icon-btn" aria-label="კატალოგზე გადასვლა">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="მენიუ">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- მობილური მენიუ -->
+      <div id="mobile-menu" class="mobile-menu hidden">
+        <a href="#catalog" class="mobile-nav-item" data-nav="all">ყველა კოლექცია</a>
+        <a href="#catalog" class="mobile-nav-item" data-nav="women">ქალის ტანსაცმელი</a>
+        <a href="#catalog" class="mobile-nav-item" data-nav="men">კაცის ტანსაცმელი</a>
+      </div>
+
+      <!-- ჰერო სექცია -->
+      <section id="hero" class="hero">
+        <div class="hero-bg-word" aria-hidden="true">URBANRA</div>
+
+        <div class="hero-content">
+          <!-- მარცხენა მხარე -->
+          <div class="hero-left">
+            <p class="hero-subtitle">
+              შთაგონებული ქალაქით.<br />
+              შექმნილი თანამედროვე სტილისთვის.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#catalog" class="glass-btn" data-nav="all">იშოპინგე</a>
+              <button type="button" class="pill-btn" data-quick-cat="women">ქალის ხაზი</button>
+              <button type="button" class="pill-btn" data-quick-cat="men">კაცის ხაზი</button>
+            </div>
+          </div>
+
+          <!-- ცენტრალური კომპოზიცია -->
+          <div class="hero-center">
+            <img
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85"
+              alt="URBANRA ურბანული მოდელი"
+              class="hero-model-img"
+            />
+
+            <button
+              type="button"
+              id="featured-hoodie-card"
+              class="tilted-card"
+              title="დააჭირე კალათაში დასამატებლად"
+            >
+              <span class="badge-new">ახალი</span>
+              <img
+                src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=80"
+                alt="ტყისფერი ოვერსაიზ ჰუდი"
+              />
+              <div class="tilted-card-footer">
+                <span>ტყისფერი ჰუდი</span>
+                <strong>145 ₾ +</strong>
+              </div>
+            </button>
+          </div>
+
+          <!-- მარჯვენა მხარე -->
+          <div class="hero-right">
+            <button type="button" id="open-lookbook-btn" class="lookbook-thumb" aria-label="ლუქბუქის გახსნა">
+              <img
+                src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=400&q=80"
+                alt="ლუქბუქის ვიდეო პრევიუ"
+              />
+              <span class="play-circle" aria-hidden="true">▶</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ჰეროს ქვედა ზოლი -->
+        <div class="hero-bottom">
+          <div class="hero-bottom-left">
+            <span>URBANRA VIBES</span>
+            <strong>განსაზღვრე შენი სტილი.</strong>
+          </div>
+          <div class="hero-bottom-right">
+            <span>COLLECTION</span>
+            <strong>2026</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- კატალოგის სექცია -->
+      <main id="catalog" class="catalog-section">
+        <div class="catalog-header">
+          <div>
+            <p class="eyebrow">კოლექცია 2026</p>
+            <h2 id="catalog-title" class="catalog-title">ყველა ტანსაცმელი</h2>
+          </div>
+
+          <!-- სქესის მთავარი გადამრთველი -->
+          <div class="gender-tabs" role="tablist" aria-label="კატეგორიის არჩევა">
+            <button type="button" class="gender-tab active" data-gender="all">ყველა</button>
+            <button type="button" class="gender-tab" data-gender="women">ქალის ტანსაცმელი</button>
+            <button type="button" class="gender-tab" data-gender="men">კაცის ტანსაცმელი</button>
+          </div>
+        </div>
+
+        <!-- ქვეკატეგორიები, ძიება და სორტირება -->
+        <div class="filters-bar">
+          <div class="subcat-pills" id="subcat-pills">
+            <button type="button" class="subcat-btn active" data-subcat="all">ყველა ტიპი</button>
+            <button type="button" class="subcat-btn" data-subcat="hoodie">ჰუდი & სვიტშოტი</button>
+            <button type="button" class="subcat-btn" data-subcat="jacket">ქურთუკი</button>
+            <button type="button" class="subcat-btn" data-subcat="top">ზედა / პერანგი</button>
+            <button type="button" class="subcat-btn" data-subcat="bottom">შარვალი / ქვედა</button>
+            <button type="button" class="subcat-btn" data-subcat="dress">კაბა / კოსტიუმი</button>
+          </div>
+
+          <div class="search-sort-group">
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="მოდელის ძებნა..."
+              aria-label="მოდელის ძებნა"
+            />
+            <select id="sort-select" class="sort-select" aria-label="სორტირება">
+              <option value="featured">რჩეული</option>
+              <option value="price-asc">ფასი: დაბლიდან მაღლა</option>
+              <option value="price-desc">ფასი: მაღლიდან დაბლა</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- პროდუქტების ბადე -->
+        <div id="products-grid" class="products-grid"></div>
+      </main>
+
+      <!-- ფუტერი -->
+      <footer class="footer">
+        <div class="footer-brand">
+          <span class="footer-logo">URBANRA</span>
+          <p>ურბანული მინიმალიზმი ქალისა და კაცის კოლექციებში.</p>
+        </div>
+        <div class="footer-meta">
+          <span>უფასო მიწოდება 150 ₾-დან</span>
+          <span>•</span>
+          <span>© 2026 URBANRA</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- კალათის გვერდითა პანელი -->
+  <div id="cart-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="საყიდლების კალათა">
+    <div class="drawer-header">
+      <h3>საყიდლების კალათა (<span id="cart-count-label">0</span>)</h3>
+      <button type="button" id="close-cart-btn" class="close-btn" aria-label="კალათის დახურვა">✕</button>
+    </div>
+
+    <div class="shipping-box">
+      <p id="shipping-text">150 ₾-მდე აკლია: <strong>150 ₾</strong></p>
+      <div class="progress-track">
+        <div id="shipping-bar" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>მიწოდება</span>
+        <strong id="delivery-cost">10 ₾</strong>
+      </div>
+      <div class="summary-row total-row">
+        <span>სულ გადასახდელი</span>
+        <strong id="cart-total">0 ₾</strong>
+      </div>
+      <button type="button" id="checkout-btn" class="primary-btn" disabled>შეკვეთის გაფორმება</button>
+    </div>
+  </aside>
+
+  <!-- შეკვეთის გაფორმების მოდალი -->
+  <div id="checkout-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="checkout-title">შეკვეთის გაფორმება</h3>
+        <button type="button" id="close-checkout-btn" class="close-btn" aria-label="დახურვა">✕</button>
+      </div>
+
+      <form id="checkout-form" class="checkout-form">
+        <label class="field">
+          <span>სახელი და გვარი</span>
+          <input type="text" id="customer-name" required placeholder="მაგ: ნინო ბერიძე" />
+        </label>
+
+        <label class="field">
+          <span>ტელეფონის ნომერი</span>
+          <input type="tel" id="customer-phone" required placeholder="599 00 00 00" />
+        </label>
+
+        <label class="field">
+          <span>მიწოდების მისამართი</span>
+          <input type="text" id="customer-address" required placeholder="ქალაქი, ქუჩა, კორპუსი" />
+        </label>
+
+        <div class="modal-summary">
+          <span>გადასახდელი ჯამი:</span>
+          <strong id="modal-total-amount">0 ₾</strong>
+        </div>
+
+        <button type="submit" class="primary-btn">შეკვეთის დადასტურება</button>
+      </form>
+
+      <div id="order-success" class="order-success hidden">
+        <div class="success-icon">✓</div>
+        <h4>შეკვეთა მიღებულია!</h4>
+        <p>მადლობა URBANRA-ს არჩევისთვის. ჩვენი ოპერატორი მალე დაგიკავშირდებათ.</p>
+        <button type="button" id="done-order-btn" class="primary-btn">მაღაზიაში დაბრუნება</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ლუქბუქის მოდალი -->
+  <div id="lookbook-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Collection 2026 Lookbook">
+    <div class="modal-card lookbook-card">
+      <div class="modal-header">
+        <h3>URBANRA — COLLECTION 2026</h3>
+        <button type="button" id="close-lookbook-btn" class="close-btn" aria-label="დახურვა">✕</button>
+      </div>
+      <img
+        src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85"
+        alt="Collection 2026 Lookbook"
+        class="lookbook-img"
+      />
+      <p class="lookbook-caption">
+        მწვანე, სალბისფერი და ზურმუხტისფერი ტონალობები 2026 წლის ურბანულ კოლექციაში — ხელმისაწვდომია როგორც ქალის, ისე კაცის ხაზში.
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
